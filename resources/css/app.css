@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-workshop-bg: #0a0a0b;
+    --color-workshop-surface: #141416;
+    --color-workshop-border: #2a2a2e;
+    --color-workshop-accent: #facc15;
+    --color-workshop-accent-dim: #ca8a04;
+    --color-workshop-text: #fafafa;
+    --color-workshop-muted: #a1a1aa;
+}
+
+@layer base {
+    html {
+        @apply antialiased;
+    }
+
+    body {
+        @apply bg-workshop-bg text-workshop-text min-h-dvh;
+    }
+
+    /* Workshop: large tap targets for gloved hands */
+    .tap-target {
+        @apply min-h-11 min-w-11;
+    }
+}
+
+@layer utilities {
+    .workshop-card {
+        @apply bg-workshop-surface border border-workshop-border rounded-2xl shadow-lg shadow-black/40;
+    }
+
+    .workshop-input {
+        @apply w-full bg-workshop-surface border-2 border-workshop-border rounded-2xl
+            text-workshop-text placeholder:text-workshop-muted
+            focus:border-workshop-accent focus:ring-2 focus:ring-workshop-accent/30
+            outline-none transition;
+    }
+}
